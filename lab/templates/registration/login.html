@@ -1,0 +1,22 @@
+{% extends "lab/base.html" %}
+{% block title %}Log Masuk{% endblock %}
+{% block content %}
+<div class="auth-card panel">
+  <h1 class="page-title">Log masuk</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="notice notice-error">Nama pengguna atau kata laluan tidak betul.</div>{% endif %}
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">Nama pengguna</label>
+      <input type="text" name="username" id="{{ form.username.id_for_label }}" autocomplete="username" autofocus required>
+    </div>
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">Kata laluan</label>
+      <input type="password" name="password" id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+    </div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-block" type="submit">Log masuk</button>
+  </form>
+  <p class="muted center">Belum ada akaun? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Daftar di sini</a></p>
+</div>
+{% endblock %}

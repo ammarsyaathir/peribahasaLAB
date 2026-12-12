@@ -1,0 +1,62 @@
+[
+ {
+  "slug": "usaha",
+  "name": "Usaha & Ketekunan",
+  "emoji": "💪",
+  "description": "Rajin, bersungguh-sungguh dan tidak mudah berputus asa"
+ },
+ {
+  "slug": "sabar",
+  "name": "Kesabaran & Ketabahan",
+  "emoji": "🌱",
+  "description": "Menghadapi dugaan dengan tenang dan tabah"
+ },
+ {
+  "slug": "kerjasama",
+  "name": "Kerjasama & Perpaduan",
+  "emoji": "🤝",
+  "description": "Bersatu, bermuafakat dan saling membantu"
+ },
+ {
+  "slug": "budi",
+  "name": "Budi & Adab",
+  "emoji": "🌸",
+  "description": "Budi bahasa, sopan santun dan mengenang jasa"
+ },
+ {
+  "slug": "ilmu",
+  "name": "Ilmu & Kebijaksanaan",
+  "emoji": "📚",
+  "description": "Menuntut ilmu, merendah diri dan berfikir bijak"
+ },
+ {
+  "slug": "kasih",
+  "name": "Kasih Sayang & Keluarga",
+  "emoji": "❤️",
+  "description": "Kasih ibu bapa, adik-beradik dan sahabat"
+ },
+ {
+  "slug": "waspada",
+  "name": "Berhati-hati & Peringatan",
+  "emoji": "⚠️",
+  "description": "Nasihat supaya berwaspada dan tidak leka"
+ },
+ {
+  "slug": "sikap",
+  "name": "Sikap & Perangai",
+  "emoji": "🎭",
+  "description": "Sikap buruk yang patut dijauhi"
+ },
+ {
+  "slug": "wang",
+  "name": "Wang & Kejimatan",
+  "emoji": "💰",
+  "description": "Berjimat, berbelanja bijak dan tidak tamak"
+ },
+ {
+  "slug": "harian",
+  "name": "Kehidupan Harian",
+  "emoji": "☕",
+  "description": "Ungkapan yang dekat dengan hidup seharian"
+ }
+]

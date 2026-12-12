@@ -1,0 +1,9 @@
+{% extends "lab/base.html" %}
+{% load static %}
+{% block title %}Kemajuan{% endblock %}
+{% block content %}
+<h1 class="page-title">Kemajuan saya</h1>
+<p class="muted">Selamat datang, {{ user.get_username }}. Teruskan berlatih setiap hari untuk kekalkan streak.</p>
+<div id="progress-root"><div class="skeleton skeleton-block"></div></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'lab/js/progress.js' %}"></script>{% endblock %}

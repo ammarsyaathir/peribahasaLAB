@@ -1,0 +1,21 @@
+{% extends "lab/base.html" %}
+{% load static %}
+{% block title %}Latihan{% endblock %}
+{% block content %}
+<h1 class="page-title">Latihan</h1>
+<p class="muted">Pilih cara belajar. Jawapan anda disimpan untuk sistem ulang kaji apabila anda log masuk.</p>
+
+{% if not user.is_authenticated %}
+<div class="notice">Anda belum log masuk. Anda boleh berlatih, tetapi kemajuan tidak disimpan. <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Log masuk</a> atau <a href="{% url 'register' %}">daftar</a>.</div>
+{% endif %}
+
+<div class="tabs" role="tablist" aria-label="Mod latihan" id="tabs" data-initial="{{ mode }}">
+  <button role="tab" class="tab" data-mode="kad" aria-selected="false">🗂️ Kad</button>
+  <button role="tab" class="tab" data-mode="padan" aria-selected="false">🧩 Padankan</button>
+  <button role="tab" class="tab" data-mode="lengkap" aria-selected="false">✍️ Lengkapkan</button>
+  <button role="tab" class="tab" data-mode="ayat" aria-selected="false">💬 Ayat</button>
+</div>
+
+<section id="stage" class="stage" role="tabpanel" aria-live="polite"></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'lab/js/learn.js' %}"></script>{% endblock %}

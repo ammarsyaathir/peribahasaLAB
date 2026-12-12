@@ -1,0 +1,39 @@
+{% extends "lab/base.html" %}
+{% block title %}{{ p.text }}{% endblock %}
+{% block description %}{{ p.text }}: {{ p.meaning|truncatechars:140 }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Laluan"><a href="{% url 'explore' %}">← Jelajah</a></nav>
+<article class="detail">
+  <header class="detail-head">
+    <span class="emoji big" aria-hidden="true">{{ p.emoji }}</span>
+    <div>
+      <span class="badge badge-{{ p.type }}">{{ p.get_type_display }}</span>
+      <h1 class="detail-title">{{ p.text }}</h1>
+      <div class="chips">
+        {% for t in p.themes.all %}<a class="chip chip-sm" href="{% url 'explore' %}?theme={{ t.slug }}">{{ t.emoji }} {{ t.name }}</a>{% endfor %}
+        <span class="level" title="Tahap kesukaran">{% for i in "123" %}{% if forloop.counter <= p.difficulty %}●{% else %}○{% endif %}{% endfor %}</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="icon-btn speak-btn" data-text="{{ p.text }}" aria-label="Sebut peribahasa">🔊</button>
+      <button class="icon-btn bm-btn" data-id="{{ p.id }}" aria-pressed="{% if is_bookmarked %}true{% else %}false{% endif %}" aria-label="Simpan">{% if is_bookmarked %}★{% else %}☆{% endif %}</button>
+      <button class="icon-btn copy-btn" data-text="{{ p.text }}: {{ p.meaning }}" aria-label="Salin">📋</button>
+    </div>
+  </header>
+
+  <section class="detail-block"><h2>Maksud</h2><p>{{ p.meaning }}</p></section>
+  {% if p.literal %}<section class="detail-block"><h2>Gambaran</h2><p>{{ p.literal }}</p></section>{% endif %}
+  {% if p.example %}<section class="detail-block"><h2>Contoh ayat</h2><blockquote class="example">{{ p.example }}</blockquote></section>{% endif %}
+</article>
+
+{% if related %}
+<section>
+  <h2 class="section-title">Peribahasa berkaitan</h2>
+  <div class="grid grid-cards">
+    {% for r in related %}
+    <a class="related" href="{% url 'detail' r.pk %}"><span class="emoji" aria-hidden="true">{{ r.emoji }}</span><b>{{ r.text }}</b><small>{{ r.meaning|truncatechars:90 }}</small></a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "lab/base.html" %}
+{% load static %}
+{% block title %}Cari Ikut Situasi{% endblock %}
+{% block content %}
+<h1 class="page-title">Cari ikut situasi</h1>
+<p class="muted">Ceritakan apa yang berlaku, dan PeribahasaLab cadangkan peribahasa yang sesuai beserta sebabnya.</p>
+
+<form class="search-row search-big" id="situasi-form" role="search">
+  <label class="sr-only" for="sq">Situasi</label>
+  <input id="sq" name="q" type="search" placeholder="Contoh: kawan malas study" autocomplete="off" minlength="3" required>
+  <button class="btn" type="submit">Cadangkan</button>
+</form>
+<div class="chips" aria-label="Contoh situasi">
+  {% for e in examples %}<button type="button" class="chip" data-example="{{ e }}">{{ e }}</button>{% endfor %}
+</div>
+
+<p class="result-count" id="count" aria-live="polite"></p>
+<div class="grid grid-cards" id="results"></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'lab/js/situasi.js' %}"></script>{% endblock %}

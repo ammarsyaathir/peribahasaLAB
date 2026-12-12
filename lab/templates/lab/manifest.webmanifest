@@ -1,0 +1,17 @@
+{% load static %}{
+  "name": "PeribahasaLab",
+  "short_name": "Peribahasa",
+  "description": "Belajar peribahasa Melayu dengan kad interaktif, carian ikut situasi dan latihan.",
+  "lang": "ms",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf7ec",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    {"src": "{% static 'lab/img/icon-192.png' %}", "sizes": "192x192", "type": "image/png"},
+    {"src": "{% static 'lab/img/icon-512.png' %}", "sizes": "512x512", "type": "image/png"},
+    {"src": "{% static 'lab/img/icon-maskable-512.png' %}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

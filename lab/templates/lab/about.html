@@ -1,0 +1,32 @@
+{% extends "lab/base.html" %}
+{% block title %}Tentang & SDG{% endblock %}
+{% block content %}
+<h1 class="page-title">Tentang PeribahasaLab</h1>
+<p class="lead">PeribahasaLab ialah aplikasi web untuk mempelajari peribahasa Melayu melalui kad interaktif, carian ikut situasi dan latihan ulang kaji. Ia dibina sebagai projek kumpulan kursus ITT588 Front End Technology.</p>
+
+<section class="panel">
+  <h2 class="section-title">Matlamat Pembangunan Mampan (SDG)</h2>
+  <div class="sdg-list">
+    <div class="sdg sdg-4"><b>SDG 4</b><span>Pendidikan Berkualiti. Sasaran 4.7: menghargai kepelbagaian budaya dan sumbangan budaya kepada pembangunan mampan.</span></div>
+    <div class="sdg sdg-11"><b>SDG 11</b><span>Bandar &amp; Komuniti Mampan. Sasaran 11.4: memperkukuh usaha memelihara warisan budaya, termasuk warisan bahasa yang tidak ketara.</span></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">Cara ia berfungsi</h2>
+  <ol class="steps">
+    <li><b>Jelajah:</b> ketik kad untuk lihat maksud, gambaran dan contoh ayat.</li>
+    <li><b>Ikut situasi:</b> taip situasi, aplikasi memadankan kata kunci dan menerangkan sebab cadangan.</li>
+    <li><b>Latihan:</b> kad ulang kaji (sistem Leitner), padankan, lengkapkan dan pilih untuk ayat.</li>
+    <li><b>Kemajuan:</b> streak harian, tahap penguasaan dan carta mengikut tema.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">Teknologi</h2>
+  <p>Django (MVC) · REST API JSON · PostgreSQL · HTML, CSS dan JavaScript (tanpa rangka kerja front end) · PWA · Docker (Nginx + Gunicorn).</p>
+  <p><a class="btn btn-ghost btn-sm" href="/api/">Lihat API</a></p>
+</section>
+
+<p class="muted">Makna peribahasa ditulis dengan perkataan sendiri dan harus disemak dengan Kamus Dewan atau PRPM (DBP) sebelum digunakan secara rasmi.</p>
+{% endblock %}

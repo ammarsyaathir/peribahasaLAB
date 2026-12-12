@@ -1,0 +1,19 @@
+{% extends "lab/base.html" %}
+{% load static %}
+{% block title %}Simpanan{% endblock %}
+{% block content %}
+<div id="explore" data-bookmarked="1">
+  <h1 class="page-title">Peribahasa simpanan</h1>
+  <p class="muted">Peribahasa yang anda tandakan ★ akan muncul di sini.</p>
+  <form class="filters" id="filters" role="search" onsubmit="return false">
+    <div class="field grow">
+      <label for="q">Cari dalam simpanan</label>
+      <input id="q" type="search" placeholder="Taip untuk menapis…" autocomplete="off">
+    </div>
+  </form>
+  <p class="result-count" id="count" aria-live="polite"></p>
+  <div class="grid grid-cards" id="results"></div>
+  <div class="center"><button class="btn btn-ghost" id="more" type="button" hidden>Muat lagi</button></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'lab/js/explore.js' %}"></script>{% endblock %}

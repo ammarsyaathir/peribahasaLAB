@@ -1,0 +1,42 @@
+{% extends "lab/base.html" %}
+{% load static %}
+{% block title %}Jelajah Peribahasa{% endblock %}
+{% block content %}
+<div id="explore">
+  <h1 class="page-title">Jelajah peribahasa</h1>
+  <p class="muted">Cari, tapis ikut tema atau jenis, dan ketik kad untuk lihat maksud.</p>
+
+  <form class="filters" id="filters" role="search" onsubmit="return false">
+    <div class="field grow">
+      <label for="q">Cari</label>
+      <input id="q" type="search" placeholder="Taip peribahasa, maksud atau kata kunci…" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="type">Jenis</label>
+      <select id="type">
+        <option value="">Semua jenis</option>
+        {% for value, label in types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="difficulty">Tahap</label>
+      <select id="difficulty">
+        <option value="">Semua tahap</option>
+        <option value="1">Mudah</option>
+        <option value="2">Sederhana</option>
+        <option value="3">Sukar</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="chips chips-scroll" id="theme-chips" role="group" aria-label="Tapis ikut tema">
+    <button type="button" class="chip is-active" data-theme="">Semua</button>
+    {% for t in themes %}<button type="button" class="chip" data-theme="{{ t.slug }}">{{ t.emoji }} {{ t.name }} <small>{{ t.count }}</small></button>{% endfor %}
+  </div>
+
+  <p class="result-count" id="count" aria-live="polite"></p>
+  <div class="grid grid-cards" id="results"></div>
+  <div class="center"><button class="btn btn-ghost" id="more" type="button" hidden>Muat lagi</button></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'lab/js/explore.js' %}"></script>{% endblock %}

@@ -1,0 +1,89 @@
+{% load static %}<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Belajar Peribahasa{% endblock %} · PeribahasaLab</title>
+  <meta name="description" content="{% block description %}PeribahasaLab: belajar peribahasa Melayu dengan kad interaktif, carian ikut situasi dan latihan ringkas.{% endblock %}">
+  <meta name="theme-color" content="#0f3d2e">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <link rel="icon" href="{% static 'lab/img/icon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'lab/img/icon-192.png' %}">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pl-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'lab/css/app.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ request.resolver_match.url_name }}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" data-login-url="{% url 'login' %}">
+  <a class="skip" href="#main">Langkau ke kandungan</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="PeribahasaLab, laman utama">
+        <span class="brand-mark" aria-hidden="true">📜</span>
+        <span class="brand-name">Peribahasa<b>Lab</b></span>
+      </a>
+      <nav class="topnav" aria-label="Menu utama">
+        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Utama</a>
+        <a href="{% url 'explore' %}" {% if request.resolver_match.url_name == 'explore' %}aria-current="page"{% endif %}>Jelajah</a>
+        <a href="{% url 'situasi' %}" {% if request.resolver_match.url_name == 'situasi' %}aria-current="page"{% endif %}>Ikut Situasi</a>
+        <a href="{% url 'learn' %}" {% if request.resolver_match.url_name == 'learn' %}aria-current="page"{% endif %}>Latihan</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'progress' %}" {% if request.resolver_match.url_name == 'progress' %}aria-current="page"{% endif %}>Kemajuan</a>
+        <a href="{% url 'bookmarks' %}" {% if request.resolver_match.url_name == 'bookmarks' %}aria-current="page"{% endif %}>Simpanan</a>
+        <a href="{% url 'suggest' %}" {% if request.resolver_match.url_name == 'suggest' %}aria-current="page"{% endif %}>Cadang</a>
+        {% endif %}
+        <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>Tentang</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="install-btn" type="button" hidden aria-label="Pasang aplikasi">⬇️</button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Tukar mod gelap atau cerah">🌓</button>
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" class="inline-form">
+          {% csrf_token %}
+          <button class="btn btn-ghost btn-sm" type="submit">Log keluar</button>
+        </form>
+        {% else %}
+        <a class="btn btn-sm" href="{% url 'login' %}">Log masuk</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    {% if messages %}
+      {% for m in messages %}<div class="notice">{{ m }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>PeribahasaLab · Projek ITT588 Front End Technology · Dibina dengan Django, JavaScript dan Docker</p>
+    <p class="muted">Warisan bahasa, dipelajari dengan cara baharu. <a href="{% url 'about' %}">Tentang &amp; SDG</a></p>
+  </footer>
+
+  <nav class="bottomnav" aria-label="Menu mudah alih">
+    <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><span aria-hidden="true">🏠</span>Utama</a>
+    <a href="{% url 'explore' %}" {% if request.resolver_match.url_name == 'explore' %}aria-current="page"{% endif %}><span aria-hidden="true">🔎</span>Jelajah</a>
+    <a href="{% url 'situasi' %}" {% if request.resolver_match.url_name == 'situasi' %}aria-current="page"{% endif %}><span aria-hidden="true">💡</span>Situasi</a>
+    <a href="{% url 'learn' %}" {% if request.resolver_match.url_name == 'learn' %}aria-current="page"{% endif %}><span aria-hidden="true">🎯</span>Latihan</a>
+    {% if user.is_authenticated %}
+    <a href="{% url 'progress' %}" {% if request.resolver_match.url_name == 'progress' %}aria-current="page"{% endif %}><span aria-hidden="true">📈</span>Saya</a>
+    {% else %}
+    <a href="{% url 'login' %}"><span aria-hidden="true">👤</span>Masuk</a>
+    {% endif %}
+  </nav>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script type="module" src="{% static 'lab/js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

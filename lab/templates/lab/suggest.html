@@ -1,0 +1,35 @@
+{% extends "lab/base.html" %}
+{% load static %}
+{% block title %}Cadang Peribahasa{% endblock %}
+{% block content %}
+<h1 class="page-title">Cadang peribahasa baharu</h1>
+<p class="muted">Tahu peribahasa yang belum ada? Hantarkan, dan admin akan menyemaknya sebelum diterbitkan.</p>
+
+<div class="two-col">
+  <form id="suggest-form" class="panel" novalidate>
+    <div class="field">
+      <label for="s-text">Peribahasa</label>
+      <input id="s-text" name="text" type="text" maxlength="255" required placeholder="Contoh: Sedikit demi sedikit, lama-lama menjadi bukit">
+      <small class="error" data-for="text"></small>
+    </div>
+    <div class="field">
+      <label for="s-meaning">Maksud</label>
+      <textarea id="s-meaning" name="meaning" rows="3" required placeholder="Terangkan maksud dengan ayat anda sendiri"></textarea>
+      <small class="error" data-for="meaning"></small>
+    </div>
+    <div class="field">
+      <label for="s-example">Contoh ayat (pilihan)</label>
+      <textarea id="s-example" name="example" rows="2" placeholder="Satu ayat yang menggunakan peribahasa ini"></textarea>
+      <small class="error" data-for="example"></small>
+    </div>
+    <small class="error" data-for="non_field_errors"></small>
+    <button class="btn" type="submit">Hantar cadangan</button>
+  </form>
+
+  <section class="panel">
+    <h2 class="section-title">Cadangan saya</h2>
+    <ul class="suggestion-list" id="my-suggestions"><li class="muted">Memuatkan…</li></ul>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'lab/js/suggest.js' %}"></script>{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "lab/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Warisan bahasa Melayu</p>
+    <h1>Belajar peribahasa dengan cara yang menyeronokkan</h1>
+    <p class="lead">Terbalikkan kad untuk lihat maksud, cari peribahasa ikut situasi, dan latih ingatan dengan sistem ulang kaji yang bijak.</p>
+    <form class="search-row" action="{% url 'situasi' %}" method="get" role="search">
+      <label class="sr-only" for="hero-q">Terangkan situasi anda</label>
+      <input id="hero-q" name="q" type="search" placeholder="Cuba: kawan malas study" autocomplete="off" required minlength="3">
+      <button class="btn btn-gold" type="submit">Cari peribahasa</button>
+    </form>
+    <div class="chips" aria-label="Contoh situasi">
+      {% for e in examples %}<a class="chip" href="{% url 'situasi' %}?q={{ e|urlencode }}">{{ e }}</a>{% endfor %}
+    </div>
+  </div>
+  <div class="hero-card" aria-live="polite">
+    <h2 class="hero-card-title">Peribahasa hari ini</h2>
+    <div id="daily-card"></div>
+    {{ daily_data|json_script:"daily-data" }}
+  </div>
+</section>
+
+<section class="stats" aria-label="Ringkasan">
+  <div class="stat"><b>{{ total }}</b><span>peribahasa</span></div>
+  <div class="stat"><b>{{ themes|length }}</b><span>tema</span></div>
+  <div class="stat"><b>4</b><span>mod latihan</span></div>
+  <div class="stat"><b>{% if user.is_authenticated %}{{ streak }}🔥{% else %}0🔥{% endif %}</b><span>hari berturut-turut</span></div>
+</section>
+
+<section>
+  <h2 class="section-title">Cara belajar</h2>
+  <div class="grid grid-4">
+    <a class="tile" href="{% url 'learn' %}?mode=kad"><span class="tile-emoji">🗂️</span><h3>Kad ulang kaji</h3><p>Sistem Leitner mengulang kad yang anda masih lupa.</p></a>
+    <a class="tile" href="{% url 'learn' %}?mode=padan"><span class="tile-emoji">🧩</span><h3>Padankan</h3><p>Seret peribahasa kepada maksud yang betul.</p></a>
+    <a class="tile" href="{% url 'learn' %}?mode=lengkap"><span class="tile-emoji">✍️</span><h3>Lengkapkan</h3><p>Isi perkataan yang hilang dalam peribahasa.</p></a>
+    <a class="tile" href="{% url 'learn' %}?mode=ayat"><span class="tile-emoji">💬</span><h3>Dalam ayat</h3><p>Pilih peribahasa yang sesuai untuk ayat.</p></a>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Jelajah ikut tema</h2>
+  <div class="grid grid-themes">
+    {% for t in themes %}
+    <a class="theme-card" href="{% url 'explore' %}?theme={{ t.slug }}">
+      <span class="theme-emoji" aria-hidden="true">{{ t.emoji }}</span>
+      <span><b>{{ t.name }}</b><small>{{ t.count }} peribahasa</small></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'lab/js/home.js' %}"></script>{% endblock %}
