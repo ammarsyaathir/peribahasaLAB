@@ -70,6 +70,7 @@ export const VOICES = [
   { id: "osman", label: "Osman (lelaki)" },
   { id: "husein", label: "Husein (lelaki, AI)" },
   { id: "shafiqah", label: "Shafiqah (perempuan, AI)" },
+  { id: "elevenlabs", label: "ElevenLabs (AI)" },
   { id: "google", label: "Google (perempuan)" },
   { id: "peranti", label: "Suara peranti" },
 ];
