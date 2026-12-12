@@ -1,5 +1,7 @@
 # PeribahasaLab
 
+**Live:** https://peribahasalab.com
+
 Aplikasi web interaktif untuk mempelajari peribahasa Melayu. Projek kumpulan ITT588 Front End Technology (UiTM).
 
 - **Backend (MVC):** Django 5.2 + Django REST Framework
@@ -181,7 +183,7 @@ menyunting melalui `/admin/` atau mengimport JSON/CSV baharu dengan `seed_periba
 - Stack Docker penuh (web + db + nginx) disahkan sintaks dengan `docker compose config`, dan urutan permulaan
   (migrate, seed, gunicorn, fail statik) diuji dengan SQLite tanpa Docker. Build imej dan PostgreSQL sebenar
   perlu dijalankan pada mesin yang ada Docker daemon.
-- Sebutan bergantung pada suara bahasa Melayu/Indonesia yang dipasang pada peranti.
+- Sebutan bergantung pada suara bahasa Melayu yang dipasang pada peranti.
 - Carian situasi berasaskan kata kunci, bukan model bahasa; kata kunci boleh ditambah melalui admin.
 
 ## Audio sebutan Bahasa Melayu sebenar

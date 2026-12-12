@@ -1,7 +1,7 @@
 # Manual Pengguna PeribahasaLab
 
 Manual ini untuk **pelajar** (Bahagian A) dan **admin** (Bahagian B).
-Gantikan `ALAMAT` dengan alamat aplikasi anda, contohnya `http://192.168.1.10`.
+Aplikasi live: https://peribahasalab.com
 
 ---
 
@@ -9,7 +9,7 @@ Gantikan `ALAMAT` dengan alamat aplikasi anda, contohnya `http://192.168.1.10`.
 
 ### A1. Membuka aplikasi
 1. Buka pelayar (Chrome, Edge, Safari atau Firefox) pada telefon atau komputer.
-2. Taip `ALAMAT` pada bar alamat.
+2. Taip `https://peribahasalab.com` pada bar alamat.
 3. Halaman **Utama** dipaparkan. Pada telefon, menu berada di bahagian bawah skrin. Pada komputer, menu berada di atas.
 
 ### A2. Daftar akaun
@@ -83,7 +83,7 @@ Ketik **Latihan** (menu), kemudian pilih mod di bahagian atas.
 
 ### A11. Mod gelap dan sebutan
 - Ketik ikon bulan separuh di atas untuk menukar mod gelap atau cerah.
-- Ketik 🔊 untuk mendengar sebutan. Jika tiada bunyi, pastikan volum dipasang dan peranti ada suara bahasa Melayu atau Indonesia.
+- Ketik 🔊 untuk mendengar sebutan. Jika tiada bunyi, pastikan volum dipasang dan peranti ada suara bahasa Melayu.
 
 ### A12. Pasang sebagai aplikasi (PWA)
 **Android (Chrome):** menu ⋮, kemudian **Tambah ke skrin utama** (atau **Pasang aplikasi**), kemudian **Pasang**.
@@ -97,7 +97,7 @@ Aplikasi akan dibuka tanpa bar pelayar, seperti aplikasi biasa.
 | Tidak dapat log masuk | Semak huruf besar/kecil kata laluan. Daftar akaun baharu jika perlu |
 | Bookmark tidak disimpan | Anda mesti log masuk |
 | Halaman tidak dikemas kini | Muat semula keras (Ctrl+Shift+R) atau kosongkan cache |
-| Tiada bunyi | Naikkan volum, cuba pelayar lain, pasang suara bahasa Melayu/Indonesia |
+| Tiada bunyi | Naikkan volum, cuba pelayar lain, pasang suara bahasa Melayu |
 | "Tiada sambungan" | Periksa internet. Halaman yang pernah dibuka mungkin tersedia secara terhad |
 
 ---
@@ -105,7 +105,7 @@ Aplikasi akan dibuka tanpa bar pelayar, seperti aplikasi biasa.
 ## Bahagian B: Panduan Admin
 
 ### B1. Log masuk admin
-1. Buka `ALAMAT/admin/`.
+1. Buka `https://peribahasalab.com/admin/`.
 2. Masukkan nama pengguna dan kata laluan admin (ditetapkan dalam fail `.env` semasa deploy, atau melalui `createsuperuser`).
 
 ### B2. Tambah peribahasa
