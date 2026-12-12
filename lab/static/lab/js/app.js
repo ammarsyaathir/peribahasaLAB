@@ -58,6 +58,8 @@ export function needLogin() {
   toast(`Sila <a href="${document.body.dataset.loginUrl}?next=${next}">log masuk</a> dahulu.`, "error", 5000);
 }
 
+let noMalayVoiceWarned = false;
+
 export function speak(text) {
   if (!("speechSynthesis" in window)) {
     toast("Pelayar anda tidak menyokong suara.", "error");
@@ -65,9 +67,16 @@ export function speak(text) {
   }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
+  // Hanya suara Bahasa Melayu (ms-MY / ms). Tiada penggantian ke suara Indonesia.
   const voices = speechSynthesis.getVoices();
-  const v = voices.find((x) => /^ms/i.test(x.lang)) || voices.find((x) => /^id/i.test(x.lang));
-  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "ms-MY"; }
+  const v = voices.find((x) => /^ms[-_]MY$/i.test(x.lang)) || voices.find((x) => /^ms/i.test(x.lang));
+  u.lang = "ms-MY";
+  if (v) {
+    u.voice = v;
+  } else if (!noMalayVoiceWarned) {
+    noMalayVoiceWarned = true;
+    toast("Peranti ini tiada suara Bahasa Melayu. Pasang suara Melayu dalam tetapan Text-to-speech peranti (Bahasa: Melayu).", "error", 7000);
+  }
   u.rate = 0.9;
   speechSynthesis.speak(u);
 }
