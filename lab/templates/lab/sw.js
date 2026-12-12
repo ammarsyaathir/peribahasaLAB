@@ -1,6 +1,6 @@
 {% load static %}/* Service worker PeribahasaLab: cache aset statik + halaman luar talian.
    Halaman dan API sentiasa diambil dari rangkaian (data pengguna tidak dicache). */
-const CACHE = "peribahasalab-v4";
+const CACHE = "peribahasalab-v5";
 const OFFLINE_URL = "{% url 'offline' %}";
 const ASSETS = [
   OFFLINE_URL,

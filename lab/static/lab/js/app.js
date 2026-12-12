@@ -75,6 +75,8 @@ export const VOICES = [
   { id: "peranti", label: "Suara peranti" },
 ];
 
+let availableIds = null; // diisi selepas semakan fail audio
+
 export function getVoice() {
   try {
     const v = localStorage.getItem("pl-voice");
@@ -87,7 +89,11 @@ export function getVoice() {
 export function speak(text) {
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
-  const voice = getVoice();
+  let voice = getVoice();
+  // Jika suara pilihan tiada fail audio, guna suara AI pertama yang ada.
+  if (availableIds && voice !== "peranti" && !availableIds.includes(voice)) {
+    voice = availableIds.find((x) => x !== "peranti") || "peranti";
+  }
   if (voice === "peranti") return speakDevice(text);
   const base = document.body.dataset.audioBase || "/static/lab/audio/";
   const a = new Audio(`${base}${voice}/${slug(text)}.mp3`);
@@ -243,6 +249,7 @@ if (voiceSel) {
   };
   Promise.all(VOICES.map(async (v) => ((await has(v.id)) ? v : null))).then((list) => {
     const ok = list.filter(Boolean);
+    availableIds = ok.map((v) => v.id);
     voiceSel.innerHTML = ok.map((v) => `<option value="${v.id}">${v.label}</option>`).join("");
     if (!ok.some((v) => v.id === getVoice())) { try { localStorage.setItem("pl-voice", ok[0].id); } catch (_) { /* abaikan */ } }
     voiceSel.value = getVoice();
