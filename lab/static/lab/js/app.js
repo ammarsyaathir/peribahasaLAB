@@ -59,8 +59,23 @@ export function needLogin() {
 }
 
 let noMalayVoiceWarned = false;
+let currentAudio = null;
 
+// Mesti sama dengan slug() dalam scripts/generate_audio.py
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+/** Mainkan audio Melayu sebenar jika ada; jika tiada, guna suara peranti. */
 export function speak(text) {
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  speechSynthesis && speechSynthesis.cancel();
+  const base = (document.body.dataset.audioBase || "/static/lab/audio/");
+  const a = new Audio(`${base}${slug(text)}.mp3`);
+  currentAudio = a;
+  a.addEventListener("error", () => speakDevice(text), { once: true });
+  a.play().catch(() => {});
+}
+
+function speakDevice(text) {
   if (!("speechSynthesis" in window)) {
     toast("Pelayar anda tidak menyokong suara.", "error");
     return;

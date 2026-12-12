@@ -183,3 +183,15 @@ menyunting melalui `/admin/` atau mengimport JSON/CSV baharu dengan `seed_periba
   perlu dijalankan pada mesin yang ada Docker daemon.
 - Sebutan bergantung pada suara bahasa Melayu/Indonesia yang dipasang pada peranti.
 - Carian situasi berasaskan kata kunci, bukan model bahasa; kata kunci boleh ditambah melalui admin.
+
+## Audio sebutan Bahasa Melayu sebenar
+
+Aplikasi memainkan fail `lab/static/lab/audio/<slug>.mp3` dahulu, dan hanya jika fail tiada ia guna suara peranti.
+Jana semua audio sekali sahaja (perlu internet):
+
+```bash
+pip install edge-tts
+python scripts/generate_audio.py        # suara Yasmin; --voice ms-MY-OsmanNeural untuk suara lelaki
+git add lab/static/lab/audio && git commit -m "Audio sebutan" && git push
+docker compose up -d --build            # di pelayan
+```

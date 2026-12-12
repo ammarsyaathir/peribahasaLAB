@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="{% static 'lab/css/app.css' %}">
   {% block head %}{% endblock %}
 </head>
-<body class="page-{{ request.resolver_match.url_name }}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" data-login-url="{% url 'login' %}">
+<body class="page-{{ request.resolver_match.url_name }}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" data-login-url="{% url 'login' %}" data-audio-base="{% static 'lab/audio/' %}">
   <a class="skip" href="#main">Langkau ke kandungan</a>
 
   <header class="topbar">
