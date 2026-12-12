@@ -68,6 +68,8 @@ const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)
 export const VOICES = [
   { id: "yasmin", label: "Yasmin (perempuan)" },
   { id: "osman", label: "Osman (lelaki)" },
+  { id: "husein", label: "Husein (lelaki, AI)" },
+  { id: "shafiqah", label: "Shafiqah (perempuan, AI)" },
   { id: "google", label: "Google (perempuan)" },
   { id: "peranti", label: "Suara peranti" },
 ];
