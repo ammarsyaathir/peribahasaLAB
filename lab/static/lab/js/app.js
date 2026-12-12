@@ -64,12 +64,30 @@ let currentAudio = null;
 // Mesti sama dengan slug() dalam scripts/generate_audio.py
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-/** Mainkan audio Melayu sebenar jika ada; jika tiada, guna suara peranti. */
+/** Suara yang boleh dipilih. "peranti" = suara dalam peranti (Web Speech API). */
+export const VOICES = [
+  { id: "yasmin", label: "Yasmin (perempuan)" },
+  { id: "osman", label: "Osman (lelaki)" },
+  { id: "google", label: "Google (perempuan)" },
+  { id: "peranti", label: "Suara peranti" },
+];
+
+export function getVoice() {
+  try {
+    const v = localStorage.getItem("pl-voice");
+    if (VOICES.some((x) => x.id === v)) return v;
+  } catch (_) { /* abaikan */ }
+  return "yasmin";
+}
+
+/** Mainkan audio Melayu pilihan pengguna; jika fail tiada, guna suara peranti. */
 export function speak(text) {
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  speechSynthesis && speechSynthesis.cancel();
-  const base = (document.body.dataset.audioBase || "/static/lab/audio/");
-  const a = new Audio(`${base}${slug(text)}.mp3`);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  const voice = getVoice();
+  if (voice === "peranti") return speakDevice(text);
+  const base = document.body.dataset.audioBase || "/static/lab/audio/";
+  const a = new Audio(`${base}${voice}/${slug(text)}.mp3`);
   currentAudio = a;
   a.addEventListener("error", () => speakDevice(text), { once: true });
   a.play().catch(() => {});
@@ -210,3 +228,26 @@ $("#install-btn")?.addEventListener("click", async () => {
   deferredInstall = null;
   $("#install-btn").hidden = true;
 });
+
+/* Pemilih suara: hanya papar suara yang fail audionya wujud */
+const voiceSel = $("#voice-select");
+if (voiceSel) {
+  const base = document.body.dataset.audioBase || "/static/lab/audio/";
+  const probe = slug("Bagai aur dengan tebing");
+  const has = async (id) => {
+    if (id === "peranti") return true;
+    try { return (await fetch(`${base}${id}/${probe}.mp3`, { method: "HEAD" })).ok; } catch (_) { return false; }
+  };
+  Promise.all(VOICES.map(async (v) => ((await has(v.id)) ? v : null))).then((list) => {
+    const ok = list.filter(Boolean);
+    voiceSel.innerHTML = ok.map((v) => `<option value="${v.id}">${v.label}</option>`).join("");
+    if (!ok.some((v) => v.id === getVoice())) { try { localStorage.setItem("pl-voice", ok[0].id); } catch (_) { /* abaikan */ } }
+    voiceSel.value = getVoice();
+    voiceSel.hidden = ok.length < 2;
+  });
+  voiceSel.addEventListener("change", () => {
+    try { localStorage.setItem("pl-voice", voiceSel.value); } catch (_) { /* abaikan */ }
+    speak("Bagai aur dengan tebing");
+    toast(`Suara: ${VOICES.find((v) => v.id === voiceSel.value).label}`, "ok");
+  });
+}

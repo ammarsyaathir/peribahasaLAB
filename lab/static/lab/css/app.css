@@ -337,3 +337,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); outline:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+.voice-select { font: inherit; font-size: .8rem; max-width: 9.5rem; padding: .35rem .5rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: #fff; }
+.voice-select option { color: #111; }
+@media (max-width: 520px) { .voice-select { max-width: 6.5rem; font-size: .72rem; } }

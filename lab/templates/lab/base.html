@@ -45,6 +45,7 @@
       </nav>
       <div class="topbar-actions">
         <button class="icon-btn" id="install-btn" type="button" hidden aria-label="Pasang aplikasi">⬇️</button>
+        <select id="voice-select" class="voice-select" aria-label="Pilih suara sebutan" title="Pilih suara sebutan"></select>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Tukar mod gelap atau cerah">🌓</button>
         {% if user.is_authenticated %}
         <form method="post" action="{% url 'logout' %}" class="inline-form">
