@@ -21,7 +21,15 @@ def env_list(name, default=""):
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key-change-me")
 DEBUG = env_bool("DJANGO_DEBUG", True)
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1],testserver")
-CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS", "")
+
+
+def _fix_origin(o):
+    """Betulkan salah taip lazim: 'https//x' atau 'x' tanpa skema -> 'https://x'."""
+    o = o.strip().replace("https//", "https://").replace("http//", "http://")
+    return o if "://" in o else f"https://{o}"
+
+
+CSRF_TRUSTED_ORIGINS = [_fix_origin(o) for o in env_list("DJANGO_CSRF_TRUSTED_ORIGINS", "")]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
